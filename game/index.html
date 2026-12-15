@@ -1,19 +1,14 @@
 <!doctype html>
 <html lang="en">
-<head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Block Dodger</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Sundial Citadel | The Meridian Guard</title>
+<link rel="icon" href="data:,">
 <style>
-  html, body { margin: 0; height: 100%; overflow: hidden; background: #11141b; }
-  #game { position: fixed; inset: 0; width: 100%; height: 100%; display: block; touch-action: none; }
-  /* Read aloud, never shown: the status line screen readers announce. */
-  #status { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+  * { margin:0; }
+  body { background:#0f2132; height:100vh; display:grid; place-items:center; overflow:hidden }
+  canvas { width:min(100vw,160vh); aspect-ratio:8/5; touch-action:none; user-select:none }
 </style>
-</head>
-<body>
-<canvas id="game" aria-label="Block Dodger: move the paddle left and right to dodge falling blocks and catch coins"></canvas>
-<p id="status" role="status" aria-live="polite"></p>
-<script type="module" src="./src/main.js"></script>
-</body>
+<canvas id="game" width="1280" height="800" aria-label="Sundial Citadel. Tab selects a unit. Number keys choose actions. H opens field guide."></canvas>
+<script type="module" src="src/main.js"></script>
 </html>
