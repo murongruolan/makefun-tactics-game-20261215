@@ -1,6 +1,6 @@
-import {at,distance,paths} from '../rules/grid-units-moves-ranges-and-turn-order.js'
-import {forecast} from '../rules/positioning-flanks-elevation-and-cover.js'
-import {displacement} from '../rules/unit-abilities-combine-into-tactical-chains.js'
+import {at,distance,paths} from '../rules/sundial-order.js'
+import {forecast} from '../rules/high-ground-and-flanks.js'
+import {displacement} from '../rules/ability-chains.js'
 
 // Normal-hit forecast, including guaranteed secondary damage. Critical
 // damage remains a separate probability rather than inflating the pill.

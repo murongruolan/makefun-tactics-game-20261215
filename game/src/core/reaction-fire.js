@@ -1,5 +1,10 @@
-import {distance} from '../rules/grid-units-moves-ranges-and-turn-order.js'
-import {makeDamage,record} from '../feel/miss-feedback-explains-cover-range-and-shadow.js'
+import {
+  distance,
+} from '../rules/sundial-order.js'
+import {
+  makeDamage,
+  record,
+} from '../feel/miss-readout.js'
 
 export function enter(s,v,swapped=false) {
   // Spend a sentry once, even if a long route crosses its range twice.

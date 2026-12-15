@@ -1,5 +1,5 @@
 import {dispatch} from './navigation.js'
-import {distance} from '../rules/grid-units-moves-ranges-and-turn-order.js'
+import {distance} from '../rules/sundial-order.js'
 
 export function keyboard(g) {
   const actions={'1':'slot:0','2':'slot:1','3':'slot:2',' ':'end',

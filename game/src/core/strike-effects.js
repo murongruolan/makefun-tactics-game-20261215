@@ -1,6 +1,10 @@
-import {distance,adjacent,at} from '../rules/grid-units-moves-ranges-and-turn-order.js'
-import {facing} from '../rules/positioning-flanks-elevation-and-cover.js'
-import {knock} from '../rules/unit-abilities-combine-into-tactical-chains.js'
+import {
+  distance,
+  adjacent,
+  at,
+} from '../rules/sundial-order.js'
+import {facing} from '../rules/high-ground-and-flanks.js'
+import {knock} from '../rules/ability-chains.js'
 import {ignite,arc} from './oil-fire-and-conduction.js'
 import {enter} from './reaction-fire.js'
 

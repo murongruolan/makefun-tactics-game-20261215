@@ -1,5 +1,5 @@
 import {dispatch} from './navigation.js'
-import {pickFigure,pickTile} from '../visuals/readable-isometric-grid-and-elevation.js'
+import {pickFigure,pickTile} from '../visuals/citadel-projection.js'
 
 export function pointer(g) {
   // Translate CSS pixels directly to the logical board. The backing

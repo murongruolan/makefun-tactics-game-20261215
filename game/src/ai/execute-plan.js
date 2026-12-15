@@ -1,7 +1,7 @@
-import {planAttack} from '../campaign/enemy-ai-tactical-planner-and-bosses.js'
+import {planAttack} from '../campaign/obsidian-command.js'
 import {command,pass} from '../core/commands.js'
-import {record} from '../feel/miss-feedback-explains-cover-range-and-shadow.js'
-import {forecast} from '../rules/positioning-flanks-elevation-and-cover.js'
+import {record} from '../feel/miss-readout.js'
+import {forecast} from '../rules/high-ground-and-flanks.js'
 
 // Resolve one decision at a time: replan after a step in case a trap or
 // reaction changed which pieces are still on the board.

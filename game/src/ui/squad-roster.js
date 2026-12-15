@@ -1,5 +1,15 @@
-import {poly,line,rect,grad,paper,ink,gold} from '../render/vector.js'
-import {corps} from '../campaign/eight-classes-twenty-four-abilities.js'
+import {
+  poly,
+  line,
+  rect,
+  grad,
+  paper,
+  ink,
+  gold,
+} from '../render/vector.js'
+import {
+  corps,
+} from '../campaign/company-roster.js'
 
 export function roster(g) {
   // Numbers are deployment positions, not levels. Removing an earlier

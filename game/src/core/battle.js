@@ -1,7 +1,7 @@
-import {readStone,sunlight} from '../rules/terrain-elevation-pillars-and-sun-shadows.js'
-import {corps,techniques} from '../campaign/eight-classes-twenty-four-abilities.js'
+import {readStone,sunlight} from '../rules/shadow-clock.js'
+import {corps,techniques} from '../campaign/company-roster.js'
 import {enemy,forgeWarden} from '../campaign/obsidian-legion.js'
-import {ready} from '../feel/clean-turn-order-and-phase-resolution.js'
+import {ready} from '../feel/phase-bells.js'
 
 function hero(art) {
   const [name,hp,move,speed,list]=corps[art]

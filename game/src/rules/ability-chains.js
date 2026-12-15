@@ -1,5 +1,5 @@
-import {distance,adjacent,at} from './grid-units-moves-ranges-and-turn-order.js'
-import {facing} from './positioning-flanks-elevation-and-cover.js'
+import {distance,adjacent,at} from './sundial-order.js'
+import {facing} from './high-ground-and-flanks.js'
 
 export function displacement(s,u,v,effect) {
   const pull=effect==='hook'

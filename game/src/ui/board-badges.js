@@ -1,4 +1,4 @@
-import {project} from '../visuals/readable-isometric-grid-and-elevation.js'
+import {project} from '../visuals/citadel-projection.js'
 import {intent} from '../ai/execute-plan.js'
 import {gold,ink,paper,line} from '../render/vector.js'
 

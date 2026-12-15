@@ -2,7 +2,7 @@ import {battle} from '../core/battle.js'
 import {command,pass} from '../core/commands.js'
 import {select} from '../core/walk-and-undo.js'
 import {decision,simulate} from '../ai/execute-plan.js'
-import {medal} from '../campaign/four-region-sixteen-map-campaign.js'
+import {medal} from '../campaign/sixteen-battles.js'
 
 // Player input only: guard, optional walk, target cell, art index.
 // The legion takes its own turns, including the Warden's second phase.

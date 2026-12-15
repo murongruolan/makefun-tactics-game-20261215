@@ -1,4 +1,4 @@
-import {dx,dy,distance,adjacent,at} from './grid-units-moves-ranges-and-turn-order.js'
+import {dx,dy,distance,adjacent,at} from './sundial-order.js'
 
 export function facing(p,q) {
   const x=dx(p,q), y=dy(p,q)

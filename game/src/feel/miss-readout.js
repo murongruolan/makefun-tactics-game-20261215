@@ -1,6 +1,6 @@
-import {paths,distance} from '../rules/grid-units-moves-ranges-and-turn-order.js'
-import {forecast} from '../rules/positioning-flanks-elevation-and-cover.js'
-import {inShadow,sunPhase} from '../rules/terrain-elevation-pillars-and-sun-shadows.js'
+import {paths,distance} from '../rules/sundial-order.js'
+import {forecast} from '../rules/high-ground-and-flanks.js'
+import {inShadow,sunPhase} from '../rules/shadow-clock.js'
 
 export function missLine(roll,info) {
   const penalties=info.mods.filter(m=>m.endsWith('%') && m.includes('-'))

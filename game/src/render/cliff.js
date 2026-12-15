@@ -1,5 +1,5 @@
 import {poly,line,noise,grad} from './vector.js'
-import {project,riser} from '../visuals/readable-isometric-grid-and-elevation.js'
+import {project,riser} from '../visuals/citadel-projection.js'
 import {trailingVines} from './cypress.js'
 
 export function ramparts(c,s) {

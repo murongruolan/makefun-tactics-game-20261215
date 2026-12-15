@@ -1,6 +1,10 @@
-import {facing} from '../rules/positioning-flanks-elevation-and-cover.js'
+import {
+  facing,
+} from '../rules/high-ground-and-flanks.js'
 import {enter} from './reaction-fire.js'
-import {record} from '../feel/miss-feedback-explains-cover-range-and-shadow.js'
+import {
+  record,
+} from '../feel/miss-readout.js'
 
 export function walk(s,u,route) {
   // Resolve entry hazards one cell at a time.

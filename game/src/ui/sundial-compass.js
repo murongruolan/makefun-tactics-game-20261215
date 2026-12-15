@@ -1,7 +1,7 @@
-import {sunPhase,inShadow} from '../rules/terrain-elevation-pillars-and-sun-shadows.js'
+import {sunPhase,inShadow} from '../rules/shadow-clock.js'
 import {line,oval,poly,gold,ink,paper} from '../render/vector.js'
 import {sun} from '../render/sun-disc.js'
-import {project,diamond} from '../visuals/readable-isometric-grid-and-elevation.js'
+import {project,diamond} from '../visuals/citadel-projection.js'
 
 export function shadowMarks(g) {
   const {s,c}=g

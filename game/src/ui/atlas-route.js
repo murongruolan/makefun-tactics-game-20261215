@@ -1,5 +1,5 @@
 import {rect,poly,oval,ink,paper,gold,line} from '../render/vector.js'
-import {regions} from '../campaign/four-region-sixteen-map-campaign.js'
+import {regions} from '../campaign/sixteen-battles.js'
 import {chart} from './atlas-landscape.js'
 import {seal} from './terrain-seals.js'
 

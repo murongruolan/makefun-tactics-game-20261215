@@ -1,4 +1,4 @@
-import {medal,nextSite} from '../campaign/four-region-sixteen-map-campaign.js'
+import {medal,nextSite} from '../campaign/sixteen-battles.js'
 import {battle} from './battle.js'
 
 const key='sundial-citadel:1'

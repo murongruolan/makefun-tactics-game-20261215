@@ -1,5 +1,5 @@
 import {line,oval,poly,ink,gold} from './vector.js'
-import {project,diamond} from '../visuals/readable-isometric-grid-and-elevation.js'
+import {project,diamond} from '../visuals/citadel-projection.js'
 
 export function flight(s,from,to,f) {
   const [x,y]=project(s,from),[a,b]=project(s,to)

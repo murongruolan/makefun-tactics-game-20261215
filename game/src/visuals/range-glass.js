@@ -1,5 +1,5 @@
-import {paths,distance,at} from '../rules/grid-units-moves-ranges-and-turn-order.js'
-import {diamond} from './readable-isometric-grid-and-elevation.js'
+import {paths,distance,at} from '../rules/sundial-order.js'
+import {diamond} from './citadel-projection.js'
 
 export function ranges(s,u,skill) {
   const zones=new Map()

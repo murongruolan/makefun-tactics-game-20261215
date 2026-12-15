@@ -1,7 +1,17 @@
-import {inspect} from '../feel/move-and-attack-damage-hit-preview.js'
-import {nextPhase,ready,settle} from '../feel/clean-turn-order-and-phase-resolution.js'
-import {resolve} from './attack-resolution.js'
-import {walk} from './walk-and-undo.js'
+import {
+  inspect,
+} from '../feel/strike-forecast.js'
+import {
+  nextPhase,
+  ready,
+  settle,
+} from '../feel/phase-bells.js'
+import {
+  resolve,
+} from './attack-resolution.js'
+import {
+  walk,
+} from './walk-and-undo.js'
 
 export function advance(s) {
   if(settle(s)) return

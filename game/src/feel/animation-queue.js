@@ -1,4 +1,4 @@
-import {project} from '../visuals/readable-isometric-grid-and-elevation.js'
+import {project} from '../visuals/citadel-projection.js'
 
 const duration={step:165,shot:340,hit:520,phase:790,miss:1450}
 

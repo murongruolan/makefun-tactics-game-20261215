@@ -1,5 +1,5 @@
 import {flight} from '../render/trajectory.js'
-import {project} from '../visuals/readable-isometric-grid-and-elevation.js'
+import {project} from '../visuals/citadel-projection.js'
 import {oval,rect,line,noise,ink,gold,paper} from '../render/vector.js'
 
 export function feedback(g) {

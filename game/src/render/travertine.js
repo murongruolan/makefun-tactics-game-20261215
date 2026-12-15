@@ -1,5 +1,5 @@
 import {poly,line,grad,noise} from './vector.js'
-import {diamond,rx,ry,riser} from '../visuals/readable-isometric-grid-and-elevation.js'
+import {diamond,rx,ry,riser} from '../visuals/citadel-projection.js'
 
 export function slab(c,x,y,t,dusk) {
   // Extrude upward from the sea-level course.

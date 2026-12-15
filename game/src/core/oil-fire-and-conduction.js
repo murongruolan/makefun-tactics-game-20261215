@@ -1,4 +1,4 @@
-import {distance,adjacent,at} from '../rules/grid-units-moves-ranges-and-turn-order.js'
+import {distance,adjacent,at} from '../rules/sundial-order.js'
 
 export function strip(s,p) {
   // Pick a complete run even when the flask lands against a parapet.

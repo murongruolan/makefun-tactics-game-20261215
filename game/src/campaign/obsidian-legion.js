@@ -1,4 +1,4 @@
-import {techniques} from './eight-classes-twenty-four-abilities.js'
+import {techniques} from './company-roster.js'
 
 export const legion=[
   ['Decurion',4,12,3,'blast',5,3],

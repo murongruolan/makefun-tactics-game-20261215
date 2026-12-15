@@ -1,5 +1,5 @@
-import {initiative} from '../rules/grid-units-moves-ranges-and-turn-order.js'
-import {sunlight} from '../rules/terrain-elevation-pillars-and-sun-shadows.js'
+import {initiative} from '../rules/sundial-order.js'
+import {sunlight} from '../rules/shadow-clock.js'
 
 export function ready(s) {
   return initiative(s).filter(u=>u.team===s.phase && !u.done)

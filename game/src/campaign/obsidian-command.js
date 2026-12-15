@@ -1,5 +1,5 @@
-import {paths,distance} from '../rules/grid-units-moves-ranges-and-turn-order.js'
-import {forecast} from '../rules/positioning-flanks-elevation-and-cover.js'
+import {paths,distance} from '../rules/sundial-order.js'
+import {forecast} from '../rules/high-ground-and-flanks.js'
 
 export function planAttack(s,u) {
   // Evaluate the hypothetical firing position without moving the actor.

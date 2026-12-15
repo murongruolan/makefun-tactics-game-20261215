@@ -1,5 +1,5 @@
 import {line,oval,grad,noise,poly} from './vector.js'
-import {diamond,project} from '../visuals/readable-isometric-grid-and-elevation.js'
+import {diamond,project} from '../visuals/citadel-projection.js'
 
 export function water(c,x,y,t,time) {
   diamond(c,x,y,1)

@@ -1,5 +1,5 @@
-import {facing} from '../rules/positioning-flanks-elevation-and-cover.js'
-import {miss,makeDamage} from '../feel/miss-feedback-explains-cover-range-and-shadow.js'
+import {facing} from '../rules/high-ground-and-flanks.js'
+import {miss,makeDamage} from '../feel/miss-readout.js'
 import {secondary} from './strike-effects.js'
 import {spill,ignite} from './oil-fire-and-conduction.js'
 import {support} from './reaction-fire.js'
