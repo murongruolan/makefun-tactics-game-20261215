@@ -2,16 +2,13 @@ import {rect,ink,poly,line,gold,paper} from './vector.js'
 
 export function marker(g,u,x,y,selected,target) {
   // Reserve extra headroom for a crown or the gilded standard.
+  // Status bars are composited after the projectile trace. Otherwise a
+  // steep arc can slice through the numeric HP readout on the high side.
   const {c,s,label}=g
-  const h=u.boss?106:u.art===7?91:81
+  const h=u.boss?124:u.art===7?98:81
   const a=x-27,b=y-h
   const team=u.team?'#ff4a44':'#47cef9'
   const frame=selected?gold:target?'#ffd48d':ink
-  if(u.boss) {
-    const caption=u.awake?'PHASE II':'BOSS'
-    rect(c,x-32,b-21,64,18,'#771936')
-    label(caption,x,b-7,12,gold,'center')
-  }
   rect(c,a-2,b-2,58,16,frame)
   rect(c,a,b,54,12,ink)
   rect(c,a+2,b+2,36,8,'#4c3940')

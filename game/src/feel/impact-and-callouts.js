@@ -15,9 +15,11 @@ export function feedback(g) {
   }
   if(s.lastMiss && g.time<g.missUntil) {
     const parts=s.lastMiss.text.split('  ·  ')
-    g.box(16,567,404,86)
-    label(parts[0],37,603,26,'#ff967b')
-    label(parts.slice(1).join('   /   ')||'AIM ROLL FAILED',37,631,16,paper)
+    g.box(16,551,408,110)
+    label(parts[0],36,586,25,'#ff9479')
+    const penalties=parts.slice(1).join('  /  ')||'AIM ROLL FAILED'
+    label(penalties,36,613,penalties.length>38?13:16,paper)
+    label('TIP: '+s.lastMiss.tip,36,640,15,gold)
   }
   if(!e || e.p===undefined) return
   const [x,y]=project(s,e.p),t=e.f

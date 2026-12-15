@@ -14,11 +14,12 @@ export function campaign(packs) {
   return packs.flat().map(([plan,allies,foes,dial],index)=>{
     const region=index>>2, boss=index%4===3
     const enemies=foes.map((p,i)=>({
-      p,kind:boss && !i?14+region:(index*3+i*3)%14
+      p,kind:boss && !i?14+region:(index*3+i*3)%14,warden:index===4 && i===1
     }))
     return {
       index,region,plan,allies,enemies,dial,boss,name:sites[index],
-      par:(boss?6:4)+Math.floor(region/2)
+      dusk:region===1 || region===2,
+      par:(boss || index===4?6:4)+Math.floor(region/2)
     }
   })
 }

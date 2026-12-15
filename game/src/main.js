@@ -18,7 +18,8 @@ import {spans} from './maps/aqueduct-spans.js'
 import {foundry} from './maps/brass-foundry.js'
 import {spire} from './maps/sundial-spire.js'
 import {scenario} from './shots/scenarios.js'
-import {finish,progress} from './core/progress.js'
+import {finish,progress,doctrines} from './core/progress.js'
+import {sun} from './render/sun-disc.js'
 import {decision} from './ai/execute-plan.js'
 import {updateQueue} from './feel/animation-queue.js'
 import {parts} from './render/company.js'
@@ -37,7 +38,7 @@ c.scale(scale,scale)
 c.lineJoin='round'
 
 const g={c,maps,scale,at,initiative,terrainName,inspect,ready,wash,ranges,audio,
-  ledger,sound:true,time:0,buttons:[],...scenario(maps,location.search,progress())}
+  ledger,doctrines,sun,sound:true,time:0,buttons:[],...scenario(maps,location.search,progress())}
 g.party=[...g.s.party]
 g.exhibit=!!g.shot
 if(g.exhibit) g.time=720

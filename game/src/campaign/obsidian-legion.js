@@ -31,3 +31,15 @@ export function enemy(kind,region) {
   return {name,art,move,hp:life+region,speed:12-kind%7,team:1,skills,
     boss:!!rage,rage,face:-1,kind}
 }
+
+// The second patrol on the aqueduct fields a promoted Sapper. Its
+// frontal plate can be bypassed by a crossfire or a rear approach.
+export function forgeWarden() {
+  const skills=techniques([
+    ['Coal Tide','fire',5,3,85],
+    ['Molten Rain','blast',7,4,100]
+  ])
+  skills[1].cooldown=0
+  return {...enemy(1,1),name:'Forge Warden',art:0,hp:12,skills,
+    armor:4,boss:true,rage:'MOLTEN RAIN'}
+}

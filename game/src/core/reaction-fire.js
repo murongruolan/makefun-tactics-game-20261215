@@ -5,7 +5,7 @@ export function enter(s,v,swapped=false) {
   // Spend a sentry once, even if a long route crosses its range twice.
   const t=s.tiles[v.pos]
   if(t.water) v.wet=2
-  if(t.fire) makeDamage(s,null)(v,3,'BURN')
+  if(t.fire) makeDamage(s,s.units[t.owner])(v,3,'BURN')
   for(const a of s.units) {
     if(!v.hp || !a.watch || !a.hp || a.team===v.team || distance(a.pos,v.pos)>5) continue
     a.watch=false

@@ -1,7 +1,7 @@
 import {poly,line,grad,noise} from './vector.js'
 import {diamond,rx,ry,riser} from '../visuals/readable-isometric-grid-and-elevation.js'
 
-export function slab(c,x,y,t) {
+export function slab(c,x,y,t,dusk) {
   // Extrude upward from the sea-level course.
   const z=20+t.h*riser
   for(const side of [-1,1]) {
@@ -15,9 +15,9 @@ export function slab(c,x,y,t) {
     line(c,[x,b+4,x+a,y+4],side<0?'#ffe2a0':'#c68d67',4)
   }
   diamond(c,x,y)
-  const sun=['#f0c88d','#f8d7a3','#ffe7b7'][t.h]
-  const shade=['#89929e','#9b9ea8','#adb1b6'][t.h]
-  c.fillStyle=t.shade?shade:t.grass?'#acb875':sun
+  const sun=dusk?['#dc814c','#f29d55','#ffbd69']:['#f0c88d','#f8d7a3','#ffe7b7']
+  const shade=dusk?['#765260','#936565','#ad7063']:['#89929e','#9b9ea8','#adb1b6']
+  c.fillStyle=t.shade?shade[t.h]:t.grass?'#acb875':sun[t.h]
   c.fill()
   c.strokeStyle='#886448'
   c.lineWidth=1.6

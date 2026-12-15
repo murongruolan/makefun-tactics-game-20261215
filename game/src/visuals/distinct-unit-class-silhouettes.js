@@ -11,6 +11,8 @@ export const heraldry=[
 
 export function colors(u) {
   const [cloth,trim,metal]=heraldry[u.art]
+  if(u.armor) return {cloth:'#291634',trim:'#b55f14',metal:'#ffd753',
+    armor:'#191627',shade:'#432537'}
   return u.team ? {
     cloth:u.boss?'#651843':'#a01f34',
     trim:u.boss?'#ff90a1':'#ff5340',

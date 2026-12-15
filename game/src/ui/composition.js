@@ -3,12 +3,12 @@ import {timeline} from './initiative-bar.js'
 import {rangeKey} from './range-key.js'
 import {panel} from './inspection.js'
 import {objective} from './objective.js'
-import {trajectory} from '../render/trajectory.js'
 import {dock} from './action-dock.js'
 import {feedback} from '../feel/impact-and-callouts.js'
 import {guide} from './field-guide.js'
 import {atlas} from './campaign-atlas.js'
 import {journal} from './journal.js'
+import {badges} from './board-badges.js'
 
 export function compose(g) {
   // Rebuild hit regions with each paint. Modal views replace the board
@@ -23,7 +23,7 @@ export function compose(g) {
   g.preview=g.anim || s.outcome || s.phase?null:g.inspect(s,g.unit,g.hover,g.skill)
   battlefield(g)
   if(g.view==='ledger') return g.ledger(g)
-  trajectory(g)
+  badges(g)
   timeline(g)
   objective(g)
   rangeKey(g)

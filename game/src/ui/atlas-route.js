@@ -5,7 +5,7 @@ import {seal} from './terrain-seals.js'
 
 function node(i) {
   const r=i>>2,j=r%2?3-i%4:i%4
-  return [120+j*153,218+r*128+Math.sin(j*3.7+r)*10]
+  return [120+j*153,216+r*128+Math.sin(j*3.7+r)*5]
 }
 
 export function route(g) {
@@ -29,19 +29,28 @@ export function route(g) {
     const [x,y]=node(i),boss=m.boss
     const hue=boss?'#a12e28':s.medals[i]?'#14715f':ink
     const selected=i===g.site
-    if(selected) oval(c,x,y,28,28,'#fff5a8',ink,2)
+    if(selected) {
+      oval(c,x,y,30,30,'#ffd95b',ink,2)
+      oval(c,x,y,25,25,ink,'#fff7bf',2)
+    }
     oval(c,x,y,21,21,hue,selected?'#fff7bc':gold,2)
     label(i+1,x,y+7,19,paper,'center')
     if(boss) {
       poly(c,[x-15,y-18,x-18,y-31,x-6,y-26,x,y-37,x+6,y-26,x+18,y-31,x+15,y-18],
         gold,ink,1.5)
-      rect(c,x+21,y-10,46,21,hue)
-      label('BOSS',x+44,y+5,13,paper,'center')
+      const done=s.medals[i]
+      rect(c,x+20,y-11,done?61:48,22,done?'#165e4d':hue)
+      label(done?'CLEARED':'BOSS',x+(done?50:44),y+5,done?12:14,paper,'center')
     }
     const color=selected?'#ffdb7d':ink
     rect(c,x-73,y+23,146,25,color)
     label(m.name,x,y+41,m.name.length>15?13:15,selected?ink:paper,'center')
-    if(s.medals[i]) g.stars(x-46,y,s.medals[i],7)
+    if(s.medals[i]) {
+      rect(c,x-70,y-14,49,29,'#17493e')
+      g.stars(x-46,y,s.medals[i],7)
+      oval(c,x-46,y-21,9,9,'#124339',gold,1)
+      label('✓',x-46,y-16,15,gold,'center')
+    }
     g.zone('map:'+i,x-73,y-23,146,70)
   })
 }

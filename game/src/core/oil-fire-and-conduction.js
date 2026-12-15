@@ -11,7 +11,7 @@ export function spill(s,p) {
   for(const t of strip(s,p)) t.oil=true
 }
 
-export function ignite(s,p,damage) {
+export function ignite(s,p,damage,u) {
   // Flood only the connected slick. Clearing a token on the way in
   // prevents loops where two strips touch in more than one place.
   const queue=[p]
@@ -20,21 +20,22 @@ export function ignite(s,p,damage) {
     const q=queue.shift(), t=s.tiles[q]
     if(!t.oil) continue
     t.fire=3
+    t.owner=u.id
     t.oil=false
     count++
     const v=at(s,q)
     if(v) damage(v,3,'IGNITE')
     queue.push(...adjacent(s,q))
   }
-  if(count) s.stats.combos++
-  else if(!s.tiles[p].water) s.tiles[p].fire=2
+  if(count && !u.team) s.stats.combos++
+  if(!count && !s.tiles[p].water) Object.assign(s.tiles[p],{fire:2,owner:u.id})
 }
 
 export function arc(s,u,v,damage) {
   // Wetness lingers for one full turn after leaving the canal. Charge
   // radiates from the target, so the caster can stand safely nearby.
   if(!v.wet && !s.tiles[v.pos].water) return
-  s.stats.combos++
+  if(!u.team) s.stats.combos++
   for(const a of s.units) {
     if(a.hp && a.team!==u.team && distance(a.pos,v.pos)<=2)
       damage(a,4,'CONDUCT')

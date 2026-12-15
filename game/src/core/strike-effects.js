@@ -13,7 +13,7 @@ export function secondary(s,u,v,fx,damage) {
     if(v.hp && p!==v.pos) enter(s,v)
   }
   if(fx==='pin') v.stun=true
-  if(fx==='fire') ignite(s,p,damage)
+  if(fx==='fire') ignite(s,p,damage,u)
   if(fx==='shock') arc(s,u,v,damage)
   if(fx==='blast' || fx==='sweep') {
     for(const a of s.units) {

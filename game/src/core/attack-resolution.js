@@ -18,12 +18,14 @@ export function resolve(s,u,i,preview) {
   u.cool[i]=skill.cooldown
   u.done=true
   if(kind==='ground') return spill(s,p)
-  if(kind==='ignite') return ignite(s,p,makeDamage(s,u))
+  if(kind==='ignite') return ignite(s,p,makeDamage(s,u),u)
   if(kind==='assist') return support(s,u,v,fx)
   const roll=die(s)
-  if(roll>preview.hit) return miss(s,u,v,roll,preview)
+  if(!u.team) s.stats.shots++
+  if(roll>preview.hit) return miss(s,u,v,roll,preview,skill)
   const crit=die(s)<=preview.crit
   if(!u.team) {
+    s.stats.hits++
     if(preview.high) s.stats.high++
     if(preview.flank) s.stats.flanks++
   }

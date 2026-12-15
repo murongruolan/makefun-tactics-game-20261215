@@ -1,12 +1,22 @@
-// Each sixth of a turn of the dial projects parallel bands onto a different axis.
+const bearings=['DAWN (E)','RISE (SE)','NOON (S)','LOW (SW)','DUSK (W)','GLOW (NW)']
+
+// The western kilns use the same six shadow lanes, offset to sunset.
+// The following round is predicted without advancing the live field.
+export function sunPhase(s,offset=0) {
+  const hour=(s.round-1+s.map.dial+offset)%6
+  const phase=(hour+(s.map.dusk?4:0))%6
+  return {hour,phase,name:bearings[phase]}
+}
+
+export function inShadow(p,hour) {
+  const x=p%9,y=Math.floor(p/9)
+  const lane=[x,y+x,y,y-x,x-2*y,x+2*y][hour]
+  return (lane+30+hour)%5===0
+}
+
 export function sunlight(s) {
-  const hour=(s.round-1+s.map.dial)%6
-  for (const t of s.tiles) {
-    const x=t.p%9,y=Math.floor(t.p/9)
-    const lane=[x,y+x,y,y-x,x-2*y,x+2*y][hour]
-    t.shade=(lane+30+hour)%5===0
-  }
-  s.hour=hour
+  s.hour=sunPhase(s).hour
+  for(const t of s.tiles) t.shade=inShadow(t.p,s.hour)
 }
 
 // The stored elevations never change when shade rotates. A cover token

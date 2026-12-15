@@ -3,7 +3,7 @@ import {distance} from '../rules/grid-units-moves-ranges-and-turn-order.js'
 
 export function keyboard(g) {
   const actions={'1':'slot:0','2':'slot:1','3':'slot:2',' ':'end',
-    g:'wait',h:'guide',l:'log',z:'undo',tab:'cycle',m:'atlas',v:'sound'}
+    g:'wait',h:'guide',l:'log',z:'undo',tab:'cycle',m:'atlas',v:'sound',d:'dial'}
   const arrows={arrowup:-9,arrowdown:9,arrowleft:-1,arrowright:1}
   window.addEventListener('keydown',e=>{
     if(e.altKey || e.ctrlKey || e.metaKey) return
@@ -17,6 +17,12 @@ export function keyboard(g) {
       return
     }
     if(g.view==='atlas' && k==='enter') return dispatch(g,'deploy')
+    if(g.view==='ledger') {
+      if(k==='1' || k==='2') dispatch(g,'doctrine:'+(Number(k)-1))
+      if(k==='enter') dispatch(g,g.s.stars && g.s.map.index<15?'next':'atlas')
+      if(k==='r') dispatch(g,'replay')
+      return
+    }
     if(g.view!=='battle') return
     if(k in arrows) {
       // Move along the board axes, not screen axes, and never let an

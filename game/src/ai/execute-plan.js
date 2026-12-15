@@ -1,6 +1,7 @@
 import {planAttack} from '../campaign/enemy-ai-tactical-planner-and-bosses.js'
 import {command,pass} from '../core/commands.js'
 import {record} from '../feel/miss-feedback-explains-cover-range-and-shadow.js'
+import {forecast} from '../rules/positioning-flanks-elevation-and-cover.js'
 
 // Resolve one decision at a time: replan after a step in case a trap or
 // reaction changed which pieces are still on the board.
@@ -34,4 +35,18 @@ export function threat(s,u) {
   const plan=planAttack(s,u)
   if(!plan || plan.target===null) return null
   return {unit:s.units[plan.target],skill:u.skills[plan.skill],from:plan.p}
+}
+
+// Predict the next activation, not the spent movement left over from
+// the last enemy phase. No die rolls or writes to the live board.
+export function intent(s,u) {
+  const actor=s.phase?u:{...u,done:false,moved:!!u.stun,
+    wet:Math.max(0,u.wet-1),cool:u.cool.map(n=>Math.max(0,n-1))}
+  const order=threat(s,actor)
+  if(!order) return {caption:'GUARD'}
+  const {unit,skill,from}=order
+  const {dmg}=forecast(s,actor,unit,skill,from)
+  const verb={fire:'IGNITE',hook:'PULL',shove:'PUSH',pin:'PIN',blast:'BLAST',shock:'ARC'}
+  const caption=(verb[skill.effect]||'ATK')+' '+dmg
+  return {caption,target:unit.id,from,dmg}
 }

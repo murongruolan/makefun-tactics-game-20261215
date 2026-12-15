@@ -12,12 +12,14 @@ import {planAttack} from '../game/src/campaign/enemy-ai-tactical-planner-and-bos
 import {battle} from '../game/src/core/battle.js'
 import {command,endTurn,pass} from '../game/src/core/commands.js'
 import {undoMove,select} from '../game/src/core/walk-and-undo.js'
-import {simulate,decision} from '../game/src/ai/execute-plan.js'
+import {simulate,decision,intent} from '../game/src/ai/execute-plan.js'
+import {chooseDoctrine,deploy,progress} from '../game/src/core/progress.js'
+import {metrics} from '../game/src/ui/victory-ledger-and-map-end-resolution.js'
 import {inspect} from '../game/src/feel/move-and-attack-damage-hit-preview.js'
 import {nextPhase,settle} from '../game/src/feel/clean-turn-order-and-phase-resolution.js'
-import {makeDamage,missLine} from '../game/src/feel/miss-feedback-explains-cover-range-and-shadow.js'
+import {makeDamage,missLine,coaching} from '../game/src/feel/miss-feedback-explains-cover-range-and-shadow.js'
 import {paths,distance,adjacent,initiative} from '../game/src/rules/grid-units-moves-ranges-and-turn-order.js'
-import {sunlight,readStone} from '../game/src/rules/terrain-elevation-pillars-and-sun-shadows.js'
+import {sunlight,readStone,sunPhase,inShadow} from '../game/src/rules/terrain-elevation-pillars-and-sun-shadows.js'
 import {forecast} from '../game/src/rules/positioning-flanks-elevation-and-cover.js'
 import {project,pickTile} from '../game/src/visuals/readable-isometric-grid-and-elevation.js'
 import {scenario} from '../game/src/shots/scenarios.js'
@@ -230,8 +232,150 @@ test('victory is reproducible and medal progression respects best stars',()=>{
   medal(s)
   s.stars=1
   medal(s)
-  assert.equal(s.medals[0],3)
-  assert.equal(nextSite(s.medals),1)
+  assert.equal(s.map.name,'Aqueduct & Brazier')
+  assert.equal(s.medals[4],3)
+  assert.equal(nextSite(s.medals),5)
+  assert.equal(s.map.par,6)
+  assert.deepEqual(metrics(s).map(row=>row[1]),[4,64,5,3,2,4,'92%',0])
+  assert.equal(s.stats.hits,12)
+  assert.equal(s.stats.shots,13)
+})
+
+test('all six dial predictions match the next live round on every map',()=>{
+  for(const map of maps) {
+    const s=battle(map)
+    const first=sunPhase(s)
+    for(let i=0;i<6;i++) {
+      const next=sunPhase(s,1)
+      assert.notEqual(next.name,sunPhase(s).name)
+      const shade=s.tiles.map(t=>inShadow(t.p,next.hour))
+      nextPhase(s)
+      nextPhase(s)
+      assert.deepEqual(sunPhase(s),next)
+      assert.deepEqual(s.tiles.map(t=>t.shade),shade)
+    }
+    assert.deepEqual(sunPhase(s),first)
+  }
+  assert.equal(sunPhase(battle(maps[0])).name,'DAWN (E)')
+  assert.equal(sunPhase(battle(maps[4])).name,'DUSK (W)')
+})
+
+test('intent chip predicts an enemy decision without touching the battle',()=>{
+  const {s,v}=arena()
+  const copy=structuredClone(s)
+  const prediction=intent(s,v)
+  assert.deepEqual(s,copy)
+  const plan=planAttack(s,v)
+  assert.equal(prediction.target,plan.target)
+  assert.equal(prediction.from,plan.p)
+  assert.equal(prediction.dmg,forecast(s,v,s.units[plan.target],v.skills[plan.skill],plan.p).dmg)
+  assert.match(prediction.caption,/BLAST \d+/)
+  v.stun=true
+  v.pos=8
+  assert.equal(intent(s,v).caption,'GUARD')
+})
+
+test('miss coaching names a reachable firing square and recomputes its hit',()=>{
+  const {s}=scenario(maps,'?shot=combo&seed=2')
+  const u=s.units[0],v=s.units[4],skill=u.skills[2]
+  const [,column,row,percent]=s.lastMiss.tip.match(/FROM ([A-I])([1-8]) .*?→ (\d+)% HIT/)
+  const p=(+row-1)*9+column.charCodeAt(0)-65
+  assert(paths(s,u).has(p))
+  assert(distance(p,v.pos)<=skill.range)
+  assert.equal(forecast(s,u,v,skill,p).hit,+percent)
+  assert(+percent>60)
+  u.moved=true
+  assert(!coaching(s,u,v,skill,forecast(s,u,v,skill)).startsWith('FROM'))
+})
+
+test('normal damage plus terrain chain predicts remaining HP and the KO pill',()=>{
+  const {s}=scenario(maps,'?shot=combo&seed=2')
+  const u=s.units[s.active]
+  const p=inspect(s,u,41,u.skills[0])
+  assert.deepEqual([p.v.hp,p.dmg,p.impact.topple,p.remaining],[17,6,4,7])
+  assert(command(s,41))
+  assert.equal(p.v.hp,p.remaining)
+  const early=battle(maps[0])
+  const archer=early.units[early.active]
+  const f=inspect(early,archer,41,archer.skills[0])
+  assert.deepEqual([f.base,f.remaining,f.lethal],[85,0,true])
+})
+
+test('Forge Warden front armor is directional and changes art at half HP',()=>{
+  const s=battle(maps[4]),boss=s.units.find(u=>u.boss)
+  assert.equal(boss.name,'Forge Warden')
+  assert.equal(planAttack(s,boss).skill,0)
+  const u=s.units[0]
+  const front=forecast(s,u,boss,u.skills[0],boss.pos-1)
+  const rear=forecast(s,u,boss,u.skills[0],boss.pos+1)
+  assert(front.mods.includes('FRONT PLATE -4 DMG'))
+  assert(rear.flank && rear.dmg>front.dmg)
+  makeDamage(s,u)(boss,6,'STRIKE')
+  assert(boss.awake)
+  assert.equal(planAttack(s,boss).skill,1)
+})
+
+test('Tide Palace checkpoint represents seven cleared sites and an active doctrine',()=>{
+  const g=scenario(maps,'?shot=campaign&seed=3')
+  assert.equal(nextSite(g.s.medals),7)
+  assert.equal(g.site,7)
+  assert.equal(g.s.map.name,'Tide Palace')
+  assert(g.s.map.boss && g.s.medals[3])
+  assert.equal(g.s.doctrine,'lenses')
+})
+
+test('Gilded Lenses carries forward into sunlight but not shade or hostile turns',()=>{
+  const g={...scenario(maps,'?shot=victory&seed=4'),maps}
+  assert(chooseDoctrine(g,0))
+  deploy(g,5,g.s.party)
+  assert.equal(g.s.doctrine,'lenses')
+  const {s,u,v}=arena(1)
+  s.doctrine=g.s.doctrine
+  assert.equal(forecast(s,u,v,u.skills[0]).hit,95)
+  assert.equal(forecast(s,v,u,v.skills[0]).hit,85)
+  s.tiles[u.pos].shade=true
+  assert.equal(forecast(s,u,v,u.skills[0]).hit,85)
+  assert(!chooseDoctrine(g,1))
+})
+
+test('Heavy Ram replaces lenses and applies +2 to every topple victim',()=>{
+  const g={...scenario(maps,'?shot=victory&seed=4'),maps}
+  assert(chooseDoctrine(g,0))
+  assert(chooseDoctrine(g,1))
+  assert(!chooseDoctrine(g,2))
+  deploy(g,5,g.s.party)
+  assert.equal(g.s.doctrine,'ram')
+  const {s,u,v,w}=arena()
+  s.doctrine=g.s.doctrine
+  Object.assign(s.tiles[32],{solid:true,pillar:true})
+  w.pos=41
+  const p=inspect(s,u,31,u.skills[0])
+  assert.equal(p.impact.topple,6)
+  assert(command(s,31))
+  assert.equal(w.hp,w.max-6)
+  assert.equal(v.hp,p.remaining)
+  assert.equal(s.stats.pillars,1)
+})
+
+test('doctrines survive reload; exhibition rewards do not touch campaign saves',()=>{
+  const saved=Object.getOwnPropertyDescriptor(globalThis,'localStorage')
+  const data=new Map()
+  Object.defineProperty(globalThis,'localStorage',{configurable:true,value:{
+    setItem:(k,v)=>data.set(k,v),getItem:k=>data.get(k)
+  }})
+  try {
+    const g=scenario(maps,'?shot=victory&seed=4')
+    chooseDoctrine(g,0)
+    assert.equal(data.size,0)
+    g.shot=null
+    chooseDoctrine(g,1)
+    const next=scenario(maps,'',progress())
+    assert.equal(next.s.map.index,5)
+    assert.equal(next.s.doctrine,'ram')
+  } finally {
+    if(saved) Object.defineProperty(globalThis,'localStorage',saved)
+    else delete globalThis.localStorage
+  }
 })
 
 test('defeat, time limit and phase reset are terminal or reversible as appropriate',()=>{

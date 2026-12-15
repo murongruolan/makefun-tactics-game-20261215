@@ -5,7 +5,7 @@ const orders=[
   ['ACTIONS','1 / 2 / 3 select an art. Click the target, or use arrows and Enter. Other arts rest one round.'],
   ['TIMING','Z undoes the last walk before acting. G guards. Space guards all remaining allies.'],
   ['TERRAIN','Climb one tier per step for +1 cost. A height advantage grants +15 hit and +2 damage.'],
-  ['SUNDIAL','Shade: +15 evasion. Sun: +15 crit. Shadow lanes turn every round. Crit deals 1.5x.'],
+  ['SUNDIAL','Shade: +15 evasion. Sun: +15 crit. Click the dial or press D to see next-round shade.'],
   ['FLANKS','Strike from the side or rear, or next to an ally in contact, for +35% damage.'],
   ['COVER','Ranged hit: half -25 / stone -40. Beyond four tiles: -5 per tile. Guard absorbs 2.'],
   ['CHAIN ARTS','Shove into pillars for rubble. Hook off a ledge beside an ally for a free riposte.'],
