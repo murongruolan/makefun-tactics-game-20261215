@@ -1,0 +1,7 @@
+out/
+node_modules/
+*.log
+*.tar.gz
+data/
+artifacts/tmp/
+
