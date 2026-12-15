@@ -1,4 +1,4 @@
-import {rect,poly,ink,gold,paper,line} from '../render/vector.js'
+import {poly,gold,paper,line} from '../render/vector.js'
 import {sun} from '../render/sun-disc.js'
 import {compass} from './sundial-compass.js'
 
@@ -17,12 +17,17 @@ export function objective(g) {
     label(s.doctrine==='ram'?'RAM  /  +2 TOPPLE':'LENSES  /  +10% SUN',126,230,15,gold,'center')
   }
   const t=s.tiles[g.hover]||s.tiles[g.unit.pos]
-  const x=19,y=611
+  const raised=t.h && !t.solid && !t.water
+  const x=19,y=raised?590:611
   if(s.lastMiss && g.time<g.missUntil) return
-  box(x,y,292,50)
+  box(x,y,326,661-y)
   if(!t.shade) sun(c,x+28,y+25,17)
-  else poly(c,[x+15,y+26,x+29,y+10,x+43,y+26,x+29,y+40],'#739bbd')
-  // Match the map reference in coaching tips to the hovered tile.
-  const cell=String.fromCharCode(65+t.p%9)+(Math.floor(t.p/9)+1)
-  label(cell+'  E'+t.h+'  /  '+g.terrainName(t),x+48,y+31,15,paper)
+  else {
+    poly(c,[x+15,y+25,x+29,y+10,x+43,y+25,x+29,y+40],'#52789f','#a0e3ff',1.5)
+    poly(c,[x+15,y+25,x+29,y+10,x+29,y+40],'#9ac4db')
+    line(c,[x+15,y+25,x+43,y+25],'#b2ecff',1.2)
+  }
+  const terrain=g.terrainName(t)
+  label(terrain,x+53,y+31,terrain.length>25?14:15,paper)
+  if(raised) label('+15% HIT  /  +2 DMG VS LOWER FOES',x+53,y+53,13,gold)
 }

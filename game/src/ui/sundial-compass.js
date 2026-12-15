@@ -41,8 +41,7 @@ export function compass(g) {
   if(g.showShift || g.hoverButton==='dial') {
     const p=g.hover<0?g.unit.pos:g.hover
     box(16,203,230,43)
-    const cell=String.fromCharCode(65+p%9)+(Math.floor(p/9)+1)
-    label(cell+'  NEXT: '+(inShadow(p,next.hour)?'SHADE':'SUN'),131,231,16,paper,'center')
+    label('NEXT ROUND: '+(inShadow(p,next.hour)?'SHADE':'SUN'),131,231,16,paper,'center')
   }
   g.zone('dial',15,107,239,87)
 }

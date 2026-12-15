@@ -1,6 +1,6 @@
 import {paths,distance} from '../rules/sundial-order.js'
 import {forecast} from '../rules/high-ground-and-flanks.js'
-import {inShadow,sunPhase} from '../rules/shadow-clock.js'
+import {inShadow,sunPhase,vantage} from '../rules/shadow-clock.js'
 
 export function missLine(roll,info) {
   const penalties=info.mods.filter(m=>m.endsWith('%') && m.includes('-'))
@@ -52,9 +52,7 @@ export function coaching(s,u,v,skill,info) {
       pos=p
     }
   }
-  const cell=String.fromCharCode(65+pos%9)+(1+Math.floor(pos/9))
-  const tile=s.tiles[pos]
-  if(pos!==u.pos) return 'FROM '+cell+' E'+tile.h+(tile.shade?' SHADE':' SUN')+
+  if(pos!==u.pos) return 'FROM '+vantage(s.tiles[pos])+
     ' → '+best.hit+'% HIT'+(best.lethal?' · LETHAL':'')
   if(info.shade && !inShadow(v.pos,sunPhase(s,1).hour)) return 'NEXT ROUND: SHADOW LIFTS'
   if(info.cover) return 'ADJACENT STRIKES IGNORE COVER'

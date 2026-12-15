@@ -1,7 +1,7 @@
 import {ink,gold,paper,line,rect} from '../render/vector.js'
 
 const orders=[
-  ['ORDER OF PLAY','Choose a blue unit or press Tab. March once on blue, then use an art on coral.'],
+  ['ORDER OF PLAY','Tab selects a unit. March on blue, act on orange. Red hatching marks enemy reach.'],
   ['ACTIONS','1 / 2 / 3 select an art. Click the target, or use arrows and Enter. Other arts rest one round.'],
   ['TIMING','Z undoes the last walk before acting. G guards. Space guards all remaining allies.'],
   ['TERRAIN','Climb one tier per step for +1 cost. A height advantage grants +15 hit and +2 damage.'],

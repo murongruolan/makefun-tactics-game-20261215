@@ -1,5 +1,5 @@
 import {project} from '../visuals/citadel-projection.js'
-import {intent} from '../ai/execute-plan.js'
+import {chainLabels} from '../render/topple-trace.js'
 import {gold,ink,paper,line} from '../render/vector.js'
 
 // Keep the preview and miss above the health strip whenever possible.
@@ -55,14 +55,15 @@ export function badges(g) {
     const trait=u.awake?'II · '+u.rage:u.armor?'I · ARMORED FRONT':'I · SUN GUARD'
     tag(u.pos,'BOSS · '+u.name.toUpperCase(),'#512039',15,trait)
   }
-  if(s.phase || g.anim) return
-  const key=JSON.stringify([s.map.index,s.round,s.units,s.stats])
-  if(key!==g.intentsKey) {
-    g.intentsKey=key
-    g.intents=foes.map(u=>intent(s,u))
+  chainLabels(g,occupied)
+  if(!g.orders) return
+  // Reserve the dashed lanes last: only the small intent chips should yield.
+  for(const path of g.traces) for(let i=0;i<path.length;i+=4) {
+    const x=path[i],y=path[i+1]
+    occupied.push({x,y:y-4,b:y+4,w:10})
   }
-  foes.forEach((u,i)=>{
+  for(const u of foes) {
     if(!u.boss && u!==preview?.v && u.pos!==miss?.p)
-      tag(u.pos,g.intents[i].caption,'#542432',13)
-  })
+      tag(u.pos,g.orders.plans.get(u.id).caption,'#542432',13)
+  }
 }

@@ -278,8 +278,10 @@ test('intent chip predicts an enemy decision without touching the battle',()=>{
 test('miss coaching names a reachable firing square and recomputes its hit',()=>{
   const {s}=scenario(maps,'?shot=combo&seed=2')
   const u=s.units[0],v=s.units[4],skill=u.skills[2]
-  const [,column,row,percent]=s.lastMiss.tip.match(/FROM ([A-I])([1-8]) .*?→ (\d+)% HIT/)
-  const p=(+row-1)*9+column.charCodeAt(0)-65
+  const [,percent]=s.lastMiss.tip.match(/^FROM LOWER SHADE → (\d+)% HIT$/)
+  const p=[...paths(s,u).keys()].find(q=>s.tiles[q].shade && s.tiles[q].h===0 &&
+    !s.tiles[q].water && distance(q,v.pos)<=skill.range)
+  assert.equal(p,32)
   assert(paths(s,u).has(p))
   assert(distance(p,v.pos)<=skill.range)
   assert.equal(forecast(s,u,v,skill,p).hit,+percent)

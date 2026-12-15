@@ -2,6 +2,7 @@ import {
   facing,
 } from '../rules/high-ground-and-flanks.js'
 import {enter} from './reaction-fire.js'
+import {vantage} from '../rules/shadow-clock.js'
 import {
   record,
 } from '../feel/miss-readout.js'
@@ -19,7 +20,7 @@ export function walk(s,u,route) {
     enter(s,u)
     if(!u.hp) break
   }
-  record(s,u.name+'   /   MOVE '+route.cost+'   /   E'+s.tiles[u.pos].h)
+  record(s,u.name+'   /   MOVE '+route.cost+'   /   '+vantage(s.tiles[u.pos]))
 }
 
 export function undoMove(s) {

@@ -18,18 +18,57 @@ export function ranges(s,u,skill) {
   return zones
 }
 
-export function wash(c,x,y,zone,selected,hover) {
-  if(!zone && !selected && !hover) return
-  const blue=zone==='walk'
-  diamond(c,x,y,2)
-  c.fillStyle=selected?'#fff18c80':blue?'rgba(23,157,255,.28)':'rgba(255,97,41,.26)'
-  c.fill()
-  c.strokeStyle=hover?'#ffffee':selected?'#ffe847':blue?'#168add':'#f87336'
-  c.lineWidth=selected||hover?3.5:1.6
+// Clip to the current diamond, whether on the field or in the brass key.
+export function hatch(c,x,y,key=false) {
+  c.save()
+  c.clip()
+  c.beginPath()
+  const r=key?18:54,step=key?7:20
+  for(let i=-2;i<=2;i++) {
+    c.moveTo(x+i*step-r,y+r)
+    c.lineTo(x+i*step+r,y-r)
+  }
+  c.strokeStyle=key?'#ff7271':'rgba(239,68,68,0.35)'
+  c.lineWidth=key?2.4:1.8
   c.stroke()
-  if(blue && !hover) {
-    c.fillStyle='#127db6'
-    diamond(c,x,y,49)
+  c.restore()
+}
+
+export function wash(c,x,y,zone,selected,hover,threat) {
+  const blue=zone==='walk'
+  if(zone || selected || hover) {
+    diamond(c,x,y,3)
+    c.fillStyle=selected?'#fff18c80':!zone?'#fff4be44':
+      blue?'rgba(56,189,248,0.30)':'rgba(249,115,22,0.28)'
     c.fill()
+    if(zone) {
+      c.save()
+      c.clip()
+      c.lineWidth=9
+      c.strokeStyle=blue?'#00baff55':'#ff750066'
+      c.stroke()
+      c.restore()
+    }
+    c.strokeStyle=blue?'#0959899c':'#ad401288'
+    c.lineWidth=3.6
+    c.stroke()
+    c.strokeStyle=hover?'#ffffee':selected?'#ffe847':blue?'#38bdf8':'#fb923c'
+    c.lineWidth=selected||hover?3.5:1.8
+    c.stroke()
+  }
+  if(threat) {
+    diamond(c,x,y,7)
+    hatch(c,x,y)
+  }
+  if(blue && !hover) {
+    diamond(c,x,y,49)
+    c.fillStyle='#0b76ab'
+    c.fill()
+  } else if(zone==='aim' && !hover) {
+    c.beginPath()
+    c.ellipse(x,y,8,4.5,0,0,Math.PI*2)
+    c.strokeStyle='#b54413'
+    c.lineWidth=2
+    c.stroke()
   }
 }

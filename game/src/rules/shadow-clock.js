@@ -23,8 +23,9 @@ export function sunlight(s) {
 // belongs to the tile it protects rather than to its screen-space wall.
 // Upper-case B, C, D are terrace variants of low wall and tall parapet.
 export function coverName(t) {
-  if(t.rubble) return 'RUBBLE / -25%'
-  return t.cover===40?'STONE / -40%':'COVER / -25%'
+  if(t.rubble) return 'RUBBLE · HALF COVER'
+  const wall=['STONE WALL','HIGH TERRACE','UPPER PARAPET'][t.h]
+  return wall+(t.cover===40?' · FULL COVER':' · HALF COVER')
 }
 
 export function readStone(plan) {
@@ -39,12 +40,19 @@ export function readStone(plan) {
   })
 }
 
+export function vantage(t) {
+  if(t.water) return 'CANAL BASIN'
+  return t.shade?['LOWER SHADE','SHADED LEDGE','UPPER SHADE'][t.h]:
+    ['SUNLIT COURT','SUNLIT LEDGE','SUNLIT CREST'][t.h]
+}
+
 export function terrainName(t) {
-  if(t.water) return 'CANAL / SOAK'
+  if(t.water) return 'CANAL BASIN · SOAKED'
   if(t.pillar) return 'LIMESTONE PILLAR'
-  if(t.solid) return 'CYPRESS'
-  if(t.fire) return 'FIRE / 3 DMG'
-  if(t.oil) return 'OIL / FLAMMABLE'
+  if(t.solid) return 'CYPRESS GROVE'
+  if(t.fire) return 'BURNING OIL · 3 DMG'
+  if(t.oil) return 'OIL SLICK · FLAMMABLE'
   if(t.cover) return coverName(t)
-  return t.shade?'SHADE / +15 EVA':'SUN / +15 CRIT'
+  const name=t.h?vantage(t):t.shade?'TERRACE SHADE':'SUNLIT TERRACE'
+  return name+(t.shade?' · +15% EVA':' · +15% CRIT')
 }

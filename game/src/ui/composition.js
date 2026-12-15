@@ -1,4 +1,5 @@
 import {battlefield} from '../render/battlefield.js'
+import {readOrders} from '../render/legion-intent.js'
 import {timeline} from './initiative-bar.js'
 import {rangeKey} from './range-key.js'
 import {panel} from './inspection.js'
@@ -21,6 +22,7 @@ export function compose(g) {
   // The current skill determines both the painted range and the forecast.
   g.zones=g.ranges(s,g.unit,g.skill)
   g.preview=g.anim || s.outcome || s.phase?null:g.inspect(s,g.unit,g.hover,g.skill)
+  g.orders=readOrders(g)
   battlefield(g)
   if(g.view==='ledger') return g.ledger(g)
   badges(g)

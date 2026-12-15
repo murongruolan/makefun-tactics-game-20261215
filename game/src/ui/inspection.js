@@ -1,6 +1,5 @@
 import {gold,paper,line,ink} from '../render/vector.js'
 import {attackCard} from './attack-forecast.js'
-import {threat} from '../ai/execute-plan.js'
 
 export function panel(g) {
   const {s,unit,skill,label,box,preview:v,c}=g
@@ -22,9 +21,10 @@ export function panel(g) {
     label('COST '+v.route.cost+' MOVE',1131,570,18,'#82e1fd','center')
     label('Click tile to march',1131,601,17,paper,'center')
   } else {
-    const danger=inspect && !s.phase && threat(s,u)
+    const order=inspect && g.orders?.plans.get(u.id)
     label(inspect?'Out of range':v?'Click to confirm':'Hover a tile or foe',1131,578,17,'#88dff5','center')
-    const plan=danger?'Threat: '+danger.unit.name:'1 move + 1 action'
+    const plan=order?(order.target==null?'Intent: GUARD':'Threat: '+s.units[order.target].name):
+      '1 move + 1 action'
     label(s.phase?'Resolving orders':plan,1131,605,16,paper,'center')
   }
   label('[H]  FIELD GUIDE',1131,638,15,gold,'center')

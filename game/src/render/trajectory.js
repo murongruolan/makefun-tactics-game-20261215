@@ -1,5 +1,6 @@
 import {line,oval,poly,ink,gold} from './vector.js'
 import {project,diamond} from '../visuals/citadel-projection.js'
+import {chainArc} from './topple-trace.js'
 
 export function flight(s,from,to,f) {
   const [x,y]=project(s,from),[a,b]=project(s,to)
@@ -19,6 +20,7 @@ export function plotTrail(g) {
 export function trajectory(g) {
   const {c,s,preview:v,unit}=g
   if(!v || v.kind==='move' || v.p===unit.pos) return
+  if(v.impact?.pillar!=null) return chainArc(g)
   const color=v.kind==='assist'?'#88ffdf':'#ffdd64'
   const path=[]
   for(let j=0;j<=40;j++) path.push(...flight(s,unit.pos,v.p,j/40))

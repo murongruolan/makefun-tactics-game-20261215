@@ -14,6 +14,8 @@ import {at} from '../rules/sundial-order.js'
 import {piece} from './company.js'
 import {marker} from './health-and-status.js'
 import {plotTrail,trajectory} from './trajectory.js'
+import {intentArrows} from './legion-intent.js'
+import {shockWave} from './topple-trace.js'
 import {shadowMarks} from '../ui/sundial-compass.js'
 import {copperSky,embers} from './kiln-light.js'
 
@@ -50,11 +52,12 @@ export function battlefield(g) {
     slab(c,x,y,t,g.dusk)
     if(t.water) water(c,x,y,t,time)
     if(t.p===31 && !t.solid && !t.water) dial(c,x,y,s.hour)
-    if(!s.outcome) g.wash(c,x,y,zones.get(t.p),unit.pos===t.p,g.hover===t.p)
-    if(!t.solid && !t.water && !t.cover && !at(s,t.p) && t.p!==31 && t.h)
-      g.label('E'+t.h,x,y+18,12,'#704229','center')
+    if(!s.outcome) g.wash(c,x,y,zones.get(t.p),unit.pos===t.p,g.hover===t.p,
+      g.orders?.danger.has(t.p))
   }
   if(g.showShift && !s.outcome) shadowMarks(g)
+  intentArrows(g)
+  shockWave(g)
   plotTrail(g)
   if(g.dusk) embers(c,time)
   const badges=[]
